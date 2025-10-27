@@ -1,0 +1,65 @@
+/* --- 1. Global Styles & Variables --- */
+:root {
+  --primary-color: #4a90e2;
+  --primary-hover: #357ABD;
+  --danger-color: #e74c3c;
+  --danger-hover: #c0392b;
+  --dark-text: #333;
+  --light-text: #f4f4f4;
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --border-color: #dee2e6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --border-radius: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--dark-text); line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* --- 2. Header --- */
+.header { background-color: var(--primary-color); color: var(--light-text); padding: 20px 0; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.header h1 { text-align: center; font-weight: 600; }
+
+/* --- 3. Card & Form Styles --- */
+.card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 25px; margin-bottom: 25px; box-shadow: var(--shadow); }
+.card h2 { font-weight: 600; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 5px; }
+.form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-family: inherit; font-size: 1rem; }
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); }
+
+/* --- 4. Button Styles --- */
+.btn { display: inline-block; padding: 12px 20px; font-size: 1rem; font-weight: 500; border: none; border-radius: var(--border-radius); cursor: pointer; transition: all 0.2s ease-in-out; text-decoration: none; color: var(--light-text); }
+.btn-primary { background-color: var(--primary-color); width: 100%; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-edit { background-color: #f0ad4e; font-size: 0.8rem; padding: 5px 10px; margin-right: 5px; }
+.btn-edit:hover { background-color: #ec971f; }
+.btn-delete { background-color: var(--danger-color); font-size: 0.8rem; padding: 5px 10px; }
+.btn-delete:hover { background-color: var(--danger-hover); }
+
+/* --- 5. Expense List --- */
+#expense-list { list-style: none; }
+#expense-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid var(--border-color); }
+#expense-list li:last-child { border-bottom: none; }
+.expense-item-info { flex-grow: 1; }
+.expense-item-info span { display: block; }
+.expense-description { font-weight: 600; font-size: 1.1rem; }
+.expense-details { font-size: 0.9rem; color: #6c757d; }
+.expense-amount { font-weight: 600; font-size: 1.2rem; color: var(--primary-color); min-width: 80px; text-align: right; margin-left: 10px; }
+.expense-actions { margin-top: 10px; flex-basis: 100%; text-align: right; }
+
+/* --- 6. Chart Container --- */
+.chart-container { position: relative; height: 300px; width: 100%; max-width: 400px; margin: 0 auto; }
+
+/* --- 7. Edit Modal --- */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.5); padding-top: 60px; }
+.modal-content { max-width: 500px; margin: auto; position: relative; }
+.close-modal-btn { color: #aaa; position: absolute; top: 15px; right: 25px; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-modal-btn:hover, .close-modal-btn:focus { color: var(--dark-text); }
+
+/* --- 8. Responsive Design (Mobile-First) --- */
+@media (min-width: 768px) {
+  .expense-actions { margin-top: 0; flex-basis: auto; }
+  main.container { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+  #expense-list-section { grid-column: 1 / -1; }
+}
